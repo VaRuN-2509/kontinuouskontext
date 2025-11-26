@@ -2,7 +2,7 @@
 # Model run name for logging and saving all the metadata linked to the training run 
 RUN_NAME="Testing-modulation-kontext-train"
 
-accelerate launch modulation_train_dreambooth_lora_flux_kontext.py \
+accelerate launch train_model.py \
   --pretrained_model_name_or_path=black-forest-labs/FLUX.1-Kontext-dev  \
   --output_dir=runs/$RUN_NAME \
   --mixed_precision="bf16" \
