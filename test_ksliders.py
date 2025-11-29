@@ -24,6 +24,7 @@ import safetensors.torch
 from peft import LoraConfig, get_peft_model 
 
 
+
 # This function will load the model and the dataset for processing 
 def load_models_and_define_pipeline(args, device):
     # Final inference
@@ -75,25 +76,26 @@ def load_models_and_define_pipeline(args, device):
 
 def get_image_prompt_samples():
     image_prompt_data = [
-        {'image_nm': 'aesthetic_model2.png', 'prompt': 'Transform her dress as if it is made up of a shiny golden material'},
+    #     {'image_nm': 'aesthetic_model2.png', 'prompt': 'Transform her dress as if it is made up of a shiny golden material'},
 
-        # {'image_nm': 'girl_blur.png', 'prompt': 'Transform the scene into daytime with sunlight'},
-        # {'image_nm': 'girl_blur.png', 'prompt': 'Make her laugh'},
-        # {'image_nm': 'girl_blur.png', 'prompt': 'Make her fat and chubby'},
+    #     # {'image_nm': 'girl_blur.png', 'prompt': 'Transform the scene into daytime with sunlight'},
+    #     # {'image_nm': 'girl_blur.png', 'prompt': 'Make her laugh'},
+    #     # {'image_nm': 'girl_blur.png', 'prompt': 'Make her fat and chubby'},
 
-        {'image_nm': 'panda.png', 'prompt': 'Transform the scene into a dessert with heavy sandstorm'},
+    #     {'image_nm': 'panda.png', 'prompt': 'Transform the scene into a dessert with heavy sandstorm'},
 
-        {'image_nm': 'venice1.png', 'prompt': 'Grow ivy on the walls of the buildings on the sides'}, 
-        {'image_nm': 'venice2.png', 'prompt': 'Grow ivy on the walls of the buildings'}, 
+    #     {'image_nm': 'venice1.png', 'prompt': 'Grow ivy on the walls of the buildings on the sides'}, 
+    #     {'image_nm': 'venice2.png', 'prompt': 'Grow ivy on the walls of the buildings'}, 
 
-        {'image_nm': 'person_blur.png', 'prompt': 'Transform her hair into red and curly'},
-        {'image_nm': 'lamp6.png', 'prompt': 'Turn on the lamp with bright yellow light'},
+    #     {'image_nm': 'person_blur.png', 'prompt': 'Transform her hair into red and curly'},
+    #     {'image_nm': 'lamp6.png', 'prompt': 'Turn on the lamp with bright yellow light'},
         
-        {'image_nm': 'beach2.png', 'prompt': 'Transform the sea into a stormy sea with heavy waves'},
+    #     {'image_nm': 'beach2.png', 'prompt': 'Transform the sea into a stormy sea with heavy waves'},
 
-        {'image_nm': 'rose_plant.png', 'prompt': 'Transform the rose plant into a healthy plant with fresh roses and leaves'},
+    #     {'image_nm': 'rose_plant.png', 'prompt': 'Transform the rose plant into a healthy plant with fresh roses and leaves'},
 
-        {'image_nm': 'horse_uncle.png', 'prompt': 'Transform the image into a studio ghibli style animation'},    ]
+    #     {'image_nm': 'horse_uncle.png', 'prompt': 'Transform the image into a studio ghibli style animation'}, 
+          {'image_nm': 'content.jpeg', 'prompt': 'change the scene as if it was winter'}   ]
 
     return image_prompt_data 
 
@@ -101,7 +103,7 @@ def get_image_prompt_samples():
 # This function will perform the forward pass with the given slider prompts and generate the image stack with the given prompt and a range of slider values. 
 def generate_image_stack(args, orig_image, prompt, pipeline):
     n_edits = args.n_edit_steps
-    slider_values = [i/n_edits for i in range(1,n_edits+1)]
+    slider_values = [0.3]
     
     with torch.no_grad():
         prompt_embeds, pooled_prompt_embeds, text_ids = pipeline.encode_prompt(
@@ -228,13 +230,13 @@ def parse_args():
     parser.add_argument(
         "--images_save_path",
         type=str,
-        default="./kslider_outputs",
+        default="/root/data/output",
         help="Directory to save the generated image stacks."
     )
     parser.add_argument(
         "--n_edit_steps",
         type=int,
-        default=12,
+        default=6,
         help="Number of edit steps to be performed."
     )
     parser.add_argument(
